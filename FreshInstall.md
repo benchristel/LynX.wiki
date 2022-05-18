@@ -2305,15 +2305,32 @@ zsh_command_not_found
         - saved-session
           - (empty)
       - dconf
+        - user
       - evolution
+        - sources
+          - system-proxy.source
       - goa-1.0
+         - (empty)
       - gtk-3.0
         - bookmarks
       - hexchat
+        - hexchat.conf
+        - servlist.conf
       - menus
+        - applications-merged
+          - (empty)
+        - cinnamon-applications-merged (symlink to applications-merged)
       - nemo
+        - desktop-metadata
       - pulse
+        - ba32ae59052b4bffb66e765e502b8a0f-card-database.tdb
+        - ba32ae59052b4bffb66e765e502b8a0f-default-sink
+        - ba32ae59052b4bffb66e765e502b8a0f-default-source
+        - ba32ae59052b4bffb66e765e502b8a0f-device-volumes.tdb
+        - ba32ae59052b4bffb66e765e502b8a0f-stream-volumes.tdb
+        - cookie
       - qt5ct
+        - qt5ct.conf
       - user-dirs.dirs
       - user-dirs.locale
     - Desktop
@@ -2321,18 +2338,36 @@ zsh_command_not_found
     - Documents
     - Downloads
     - .gnupg
+      - private-keys-v1.d
+        - (empty)
     - .gtkrc-2.0
     - .gtkrc-xfce
     - .local
+      - share
+        - applications/
+        - cinnamon/
+        - evolution/
+        - gvfs-metadata/
+        - icc/
+        - keyrings/
+        - nemo/
     - .mozilla
+      - extensions/
+      - firefox/
     - Music
+      - (empty)
     - Pictures
+      - (empty)
     - .profile
     - Public
+      - (empty)
     - .sudo_as_admin_successful
     - Templates
+      - (empty)
     - .themes
+      - (empty)
     - Videos
+      - (empty)
     - .Xauthority
     - .xsession-errors
 - lib
