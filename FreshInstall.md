@@ -2,6 +2,8 @@ This page describes what you get in a fresh install of [Linux Mint 20.3 Cinnamon
 
 ## Packages
 
+Obtained via `apt list --installed`
+
 ```
 accountsservice/focal-updates,focal-security,now 0.6.55-0ubuntu12~20.04.5 amd64 [installed]
 acl/focal,now 2.2.53-6 amd64 [installed]
