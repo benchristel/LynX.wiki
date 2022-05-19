@@ -1,5 +1,9 @@
 This page describes what you get in a fresh install of [Linux Mint 20.3 Cinnamon Edge](https://www.linuxmint.com/edition.php?id=296)
 
+## Disk Usage
+
+9.3 GB of the main partition are used. There is also a 511 MB boot partition.
+
 ## Packages
 
 Obtained via `apt list --installed`
