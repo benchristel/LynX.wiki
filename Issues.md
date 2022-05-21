@@ -8,9 +8,15 @@
 	- Fix: keyboard settings
 - Issue: trackpad two-finger scroll is inverted
 	- Fix: touchpad settings
-- UI is awkwardly large
-	- Fix: use fractional scaling
-	- What is `org/cinnamon/desktop/interface scaling-factor` in dconf?
+- Issue: UI is awkwardly large
+	- Possible Solutions
+		1. use fractional scaling
+			- Issue: causes screen tearing, evident when moving windows around quickly.
+				- Fix: wait for Cinnamon to implement fractional scaling.
+		1. change display resolution to 1600x1024 or 1400x900 and set user interface scale to normal / 1x with `gsettings set org.cinnamon.desktop.interface scaling-factor 1`
+			- Issue: the display is letterboxed
+			- Issue: pixels aren't as sharp
+	- Decision: change resolution to 1400x900. Once Cinnamon implements proper fractional scaling, use that.
 - Issue: can't use macOS text navigation shortcuts (alt-arrows to move by words, super-arrows to fling)
 	- Possible solutions:
 		1. Just tolerate the Linux shortcuts. On the Framework laptop, they're not too different. Fn+arrow is like cmd+arrow on a mac. Ctrl+arrow is like option+arrow. The downside of this solution is that the resulting chords are not as comfortable/easy.
@@ -22,6 +28,7 @@
 		2. Is there a way to control the light with software?
 		3. Open the laptop case and physically disable the LED
 		4. Unplug the laptop at night
+		5. In BIOS 3.06 there is an option to change the LED brightness: https://knowledgebase.frame.work/en_us/framework-laptop-bios-releases-S1dMQt6F
 - Issue: power cable is hard to unplug
 	- Possible solutions:
 		1. Just wait; it will probably loosen up over time
