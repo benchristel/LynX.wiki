@@ -2,12 +2,13 @@
 	- Fix: switch to two-finger right click in touchpad settings
 		- Issue: holding two fingers on the trackpad and clicking with your thumb isn't recognized as a right click
 			- Fix: Kludge a physical trackpad button
-- Issue: tap-to-click detects my palm when I'm typing
-	- Fix: disable tap-to-click
-- Issue: keyboard repeat is too slow
-	- Fix: keyboard settings
-- Issue: trackpad two-finger scroll is inverted
-	- Fix: touchpad settings
+				- Issue: paper sucks; need wood/plastic and proper double-sided adhesives
+- ~~Issue: tap-to-click detects my palm when I'm typing~~
+	- Fix: disable tap-to-click - DONE
+- ~~Issue: keyboard repeat is too slow~~
+	- Fix: keyboard settings - DONE
+- ~~Issue: trackpad two-finger scroll is inverted~~
+	- Fix: touchpad settings - DONE
 - Issue: UI is awkwardly large
 	- Possible Solutions
 		1. use fractional scaling
@@ -17,6 +18,11 @@
 			- Issue: the display is letterboxed
 			- Issue: pixels aren't as sharp
 	- Decision: change resolution to 1400x900. Once Cinnamon implements proper fractional scaling, use that.
+- Issue: Graphics stuttering
+	- Similar to this issue. I also have an Intel Iris graphics card: https://forums.linuxmint.com/viewtopic.php?f=59&t=361238
+		- Possible solutions:
+			1. As suggested in the forum post linked above, I could upgrade to the 5.14 kernel (I have 5.13 currently) by running `sudo apt install linux-oem-20.04d`. SMG suggested running `journalctl -b | grep FIFO` before upgrading. Not sure why, but here is the output:
+			   `May 21 09:49:41 lyra systemd[1]: Listening on Device-mapper event daemon FIFOs.` It outputs only this single line.
 - Issue: can't use macOS text navigation shortcuts (alt-arrows to move by words, super-arrows to fling)
 	- Possible solutions:
 		1. Just tolerate the Linux shortcuts. On the Framework laptop, they're not too different. Fn+arrow is like cmd+arrow on a mac. Ctrl+arrow is like option+arrow. The downside of this solution is that the resulting chords are not as comfortable/easy.
