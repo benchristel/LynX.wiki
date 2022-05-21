@@ -1,0 +1,47 @@
+- Issue: trackpad right click is awkward
+	- Fix: switch to two-finger right click in touchpad settings
+		- Issue: holding two fingers on the trackpad and clicking with your thumb isn't recognized as a right click
+			- Fix: Kludge a physical trackpad button
+- Issue: tap-to-click detects my palm when I'm typing
+	- Fix: disable tap-to-click
+- Issue: keyboard repeat is too slow
+	- Fix: keyboard settings
+- Issue: trackpad two-finger scroll is inverted
+	- Fix: touchpad settings
+- UI is awkwardly large
+	- Fix: use fractional scaling
+	- What is `org/cinnamon/desktop/interface scaling-factor` in dconf?
+- Issue: can't use macOS text navigation shortcuts (alt-arrows to move by words, super-arrows to fling)
+	- Possible solutions:
+		1. Just tolerate the Linux shortcuts. On the Framework laptop, they're not too different. Fn+arrow is like cmd+arrow on a mac. Ctrl+arrow is like option+arrow. The downside of this solution is that the resulting chords are not as comfortable/easy.
+		2. Use xkeysnail or similar to remap the key combos. This has the downside that super and alt are physically swapped compared to Mac keyboards, so a solution that works with my muscle memory on the laptop keyboard will not work if I plug in an external Mac keyboard.
+			- Fix: buy an external Windows keyboard instead of using my current Mac keyboard.
+- Issue: power supply light is always on when the laptop is plugged in, which is annoying when I'm trying to sleep
+	- Possible solutions:
+		1. Put a sticker over the light
+		2. Is there a way to control the light with software?
+		3. Open the laptop case and physically disable the LED
+		4. Unplug the laptop at night
+- Issue: power cable is hard to unplug
+	- Possible solutions:
+		1. Just wait; it will probably loosen up over time
+		2. Buy an Apple USB-C power adapter, or another third-party adapter?
+			- Not sure this would help. USB-C cables are probably pretty standardized.
+		3. Try plugging the straight-connector end of the power cable into the laptop.
+- Issue: can't bind super+space to open the Cinnamon menu
+	- See this (partial?) fix: https://unix.stackexchange.com/questions/607728/linux-mint-20-cinnamon-how-to-disable-superspace
+	- Use alt+space and disable "window menu" shortcut in System Settings > Keyboard > Shortcuts > Windows > Activate Window Menu
+	- Possible solutions:
+		1. Use a different keybinding?
+- Issue: pressing `alt` opens the window menu in Firefox, and this interferes with keyboard navigation of text (alt+left and alt+right)
+	- Possible solutions:
+		- Don't use Firefox (other apps will have the same problem, though)
+		- Firefox-specific fix: https://support.mozilla.org/en-US/questions/1278533
+- Issue: two-finger scrolling isn't smooth in Firefox
+	- Possible solutions:
+		- Don't use Firefox
+- Issue: Firefox uses 200% CPU to play a YouTube video, e.g. https://www.youtube.com/watch?v=pxE9jTx9BK4. I hear this depends on the codec. There's some kind of sandbox for the video decoding process that can be removed with an environment variable?
+	- Possible solutions:
+		- Don't use Firefox
+		- Disable the sandbox (insecure)
+		- Wait for a patch
