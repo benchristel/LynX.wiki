@@ -41,22 +41,21 @@
 		2. Buy an Apple USB-C power adapter, or another third-party adapter?
 			- Not sure this would help. USB-C cables are probably pretty standardized.
 		3. Try plugging the straight-connector end of the power cable into the laptop.
-- Issue: can't bind super+space to open the Cinnamon menu
-	- See this (partial?) fix: https://unix.stackexchange.com/questions/607728/linux-mint-20-cinnamon-how-to-disable-superspace
-	- Use alt+space and disable "window menu" shortcut in System Settings > Keyboard > Shortcuts > Windows > Activate Window Menu
+- ~~Issue: can't bind super+space to open the Cinnamon menu~~
 	- Possible solutions:
 		1. Use a different keybinding?
+		2. See this (partial?) fix: https://unix.stackexchange.com/questions/607728/linux-mint-20-cinnamon-how-to-disable-superspace
+		3. Use alt+space and disable "window menu" shortcut in System Settings > Keyboard > Shortcuts > Windows > Activate Window Menu
+	- Fix: Just tried to set super+space as the shortcut and it worked. It's possible that upgrading to the 5.14 OEM kernel fixed this, though that seems implausible. I am worried that this fix might not be reproducible.
 - Issue: pressing `alt` opens the window menu in Firefox, and this interferes with keyboard navigation of text (alt+left and alt+right)
 	- Possible solutions:
-		- Don't use Firefox (other apps will have the same problem, though)
-		- Firefox-specific fix: https://support.mozilla.org/en-US/questions/1278533
-- Issue: two-finger scrolling isn't smooth in Firefox
+		1. Don't use Firefox (other apps will have the same problem, though)
+		2. Firefox-specific fix: https://support.mozilla.org/en-US/questions/1278533
+		3. This only happens with left-alt. I wonder if I could map left-alt to right-alt?
+- Issue: two-finger scrolling isn't smooth in Firefox, even with "smooth scrolling" turned on in Firefox's settings. This is most apparent when scrolling slowly.
 	- Possible solutions:
 		- Don't use Firefox
-- Issue: Firefox uses 200% CPU to play a YouTube video, e.g. https://www.youtube.com/watch?v=pxE9jTx9BK4. I hear this depends on the codec. There's some kind of sandbox for the video decoding process that can be removed with an environment variable?
-	- Possible solutions:
-		- Don't use Firefox
-		- Disable the sandbox (insecure)
-		- Wait for a patch
-- Issue: Clock uses 24h time format by default.
-	- Fix: set to 12h format
+- ~~Issue: Firefox uses 200% CPU to play a YouTube video, e.g. https://www.youtube.com/watch?v=pxE9jTx9BK4. I hear this depends on the codec. There's some kind of sandbox for the video decoding process that can be removed with an environment variable?~~
+	- Fix: upgrading the kernel (`sudo apt install linux-oem-20.04d`) fixed this.
+- ~~Issue: Clock uses 24h time format by default.~~
+	- Fix: set to 12h format - DONE
