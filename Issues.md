@@ -52,3 +52,5 @@
 		- Don't use Firefox
 		- Disable the sandbox (insecure)
 		- Wait for a patch
+- Issue: Clock uses 24h time format by default.
+	- Fix: set to 12h format
