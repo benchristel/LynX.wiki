@@ -1,0 +1,1 @@
+Fonts are installed in `/usr/share/fonts` and `~/.local/share/fonts`.
