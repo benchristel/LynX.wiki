@@ -9,7 +9,7 @@
 	- Fix: keyboard settings - DONE
 - ~~Issue: trackpad two-finger scroll is inverted~~
 	- Fix: touchpad settings - DONE
-- Issue: UI is awkwardly large
+- ~~Issue: UI is awkwardly large~~
 	- Possible Solutions
 		1. use fractional scaling
 			- Issue: causes screen tearing, evident when moving windows around quickly.
@@ -18,16 +18,18 @@
 			- Issue: the display is letterboxed
 			- Issue: pixels aren't as sharp
 	- Decision: change resolution to 1400x900. Once Cinnamon implements proper fractional scaling, use that.
-- Issue: Graphics stuttering
+- ~~Issue: Graphics stuttering~~
 	- Similar to this issue. I also have an Intel Iris graphics card: https://forums.linuxmint.com/viewtopic.php?f=59&t=361238
 		- Possible solutions:
 			1. As suggested in the forum post linked above, I could upgrade to the 5.14 kernel (I have 5.13 currently) by running `sudo apt install linux-oem-20.04d`. SMG suggested running `journalctl -b | grep FIFO` before upgrading. Not sure why, but here is the output:
 			   `May 21 09:49:41 lyra systemd[1]: Listening on Device-mapper event daemon FIFOs.` It outputs only this single line.
-- Issue: can't use macOS text navigation shortcuts (alt-arrows to move by words, super-arrows to fling)
+	- Fix: upgrade to kernel 5.14 with `sudo apt install linux-oem-20.04d`
+- ~~Issue: can't use macOS text navigation shortcuts (alt-arrows to move by words, super-arrows to fling)~~
 	- Possible solutions:
 		1. Just tolerate the Linux shortcuts. On the Framework laptop, they're not too different. Fn+arrow is like cmd+arrow on a mac. Ctrl+arrow is like option+arrow. The downside of this solution is that the resulting chords are not as comfortable/easy.
 		2. Use xkeysnail or similar to remap the key combos. This has the downside that super and alt are physically swapped compared to Mac keyboards, so a solution that works with my muscle memory on the laptop keyboard will not work if I plug in an external Mac keyboard.
 			- Fix: buy an external Windows keyboard instead of using my current Mac keyboard.
+	- Decision: keep the Windows key mapped to Super. If I swap Windows and Alt it's too confusing because the labels on the keys don't match the keysyms. Also, this way, if I really want my Mac muscle memory to work, I can just plug in a Mac keyboard. I am using xkeysnail to map super+arrows to fling and alt+arrows to move by word.
 - Issue: power supply light is always on when the laptop is plugged in, which is annoying when I'm trying to sleep
 	- Possible solutions:
 		1. Put a sticker over the light
@@ -40,6 +42,7 @@
 		1. Just wait; it will probably loosen up over time
 		2. Buy an Apple USB-C power adapter, or another third-party adapter?
 			- Not sure this would help. USB-C cables are probably pretty standardized.
+			- Update: I tried an Apple USB-C cable. It was also hard to unplug. I think the port is just tight.
 		3. Try plugging the straight-connector end of the power cable into the laptop.
 - ~~Issue: can't bind super+space to open the Cinnamon menu~~
 	- Possible solutions:
@@ -47,11 +50,16 @@
 		2. See this (partial?) fix: https://unix.stackexchange.com/questions/607728/linux-mint-20-cinnamon-how-to-disable-superspace
 		3. Use alt+space and disable "window menu" shortcut in System Settings > Keyboard > Shortcuts > Windows > Activate Window Menu
 	- Fix: Just tried to set super+space as the shortcut and it worked. It's possible that upgrading to the 5.14 OEM kernel fixed this, though that seems implausible. I am worried that this fix might not be reproducible.
-- Issue: pressing `alt` opens the window menu in Firefox, and this interferes with keyboard navigation of text (alt+left and alt+right)
+- ~~Issue: pressing `alt` opens the window menu in Firefox, and this interferes with keyboard navigation of text (alt+left and alt+right)~~
 	- Possible solutions:
 		1. Don't use Firefox (other apps will have the same problem, though)
 		2. Firefox-specific fix: https://support.mozilla.org/en-US/questions/1278533
-		3. This only happens with left-alt. I wonder if I could map left-alt to right-alt?
+		3. Map left-alt to right-alt? UPDATE: this works! You just have to do `xmodmap -e 'keycode 64 = ISO_Level3_Shift'`.
+			- Issue: Unfortunately, this breaks `alt-Tab`  to switch windows. I haven't figured out a way to bind `ISO_Level3_Shift+Tab` to this command.
+		4. From https://askubuntu.com/a/455531:
+				to disable the Alt key in all applications, run `ccsm` (CompizConfig Settings Manager), select Desktop -> Ubuntu Unity Plugin and disable the "Key to show the menu bar while pressed" and possibly "Key to show the HUD when tapped" too.
+		5. Even xkeysnail can't fix this: https://github.com/mooz/xkeysnail#how-do-i-fix-firefox-capturing-alt-before-xkeysnail. I give up.
+    - Decision: disable alt key in Firefox's about:config, as described here: https://support.mozilla.org/en-US/questions/1278533
 - Issue: two-finger scrolling isn't smooth in Firefox, even with "smooth scrolling" turned on in Firefox's settings. This is most apparent when scrolling slowly.
 	- Possible solutions:
 		- Don't use Firefox
@@ -59,3 +67,13 @@
 	- Fix: upgrading the kernel (`sudo apt install linux-oem-20.04d`) fixed this.
 - ~~Issue: Clock uses 24h time format by default.~~
 	- Fix: set to 12h format - DONE
+- ~~Issue: no Times New Roman or Verdana fonts~~
+	- Possible solutions:
+		1. install `fonts-arkpandora`
+		2. install `ttf-mscorefonts-installer`
+	- Decision: I used `ttf-mscorefonts-installer`, which has the actual fonts.
+- Issue: When you open a new window in most apps, the new window is often placed exactly on top of the existing window, making it hard to access the old window.
+	- Possible solutions:
+		1. There is a "window placement" option in `ccsm`, which can be set to Cascade. That's probably what I want.
+- Issue: super-minus and super-plus don't zoom in Firefox
+	- Fix: map them to ctrl-minus and ctrl-plus
