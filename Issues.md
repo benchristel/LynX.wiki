@@ -49,7 +49,15 @@
 		1. Use a different keybinding?
 		2. See this (partial?) fix: https://unix.stackexchange.com/questions/607728/linux-mint-20-cinnamon-how-to-disable-superspace
 		3. Use alt+space and disable "window menu" shortcut in System Settings > Keyboard > Shortcuts > Windows > Activate Window Menu
-	- Fix: Just tried to set super+space as the shortcut and it worked. It's possible that upgrading to the 5.14 OEM kernel fixed this, though that seems implausible. I am worried that this fix might not be reproducible.
+	- Fix: Just tried to set super+space as the shortcut and it worked. It's possible that upgrading to the 5.14 OEM kernel fixed this, though that seems implausible. I am worried that this fix might not be reproducible. For the record, here is the relevant config in `~/.cinnamon/configs/menu@cinnamon.org/0.json`:
+	  ```
+	  "overlay-key": {
+        "type": "keybinding",
+        "description": "Keyboard shortcut to open and close the menu",
+        "default": "Super_L::Super_R",
+        "value": "<Super>space::"
+      },
+      ```
 - ~~Issue: pressing `alt` opens the window menu in Firefox, and this interferes with keyboard navigation of text (alt+left and alt+right)~~
 	- Possible solutions:
 		1. Don't use Firefox (other apps will have the same problem, though)
@@ -77,3 +85,8 @@
 		1. There is a "window placement" option in `ccsm`, which can be set to Cascade. That's probably what I want.
 - Issue: super-minus and super-plus don't zoom in Firefox
 	- Fix: map them to ctrl-minus and ctrl-plus
+- ~~Issue: Software Manager shows up in Docky as the generic "Application" icon, not the App Store icon. Why?~~
+	- Fix: I found the icon name in the desktop launcher for Software Manager, and added that as an alias of the app store icon.
+- Issue: System Settings shows up in Docky as the Desklets icon. The title displayed in Docky is also "Desklets." Why?
+	- Fix: Added System Settings to the dock (by dragging the desktop launcher).
+	- I wonder what would happen if I deleted Desklets.desktop from /usr/share/applications.
