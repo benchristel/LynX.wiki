@@ -12,3 +12,7 @@ To see all user-altered key-value pairs, run `dconf dump /`. This works because 
 Application config files usually go in `~/.config`. Examples:
 
 - `~/.config/redshift.conf`
+
+## gconf
+
+`gconf` seems to be the deprecated predecessor to `dconf`. The GUI editor is called "Configuration Editor".
