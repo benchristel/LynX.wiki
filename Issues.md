@@ -67,6 +67,7 @@
 		4. From https://askubuntu.com/a/455531:
 				to disable the Alt key in all applications, run `ccsm` (CompizConfig Settings Manager), select Desktop -> Ubuntu Unity Plugin and disable the "Key to show the menu bar while pressed" and possibly "Key to show the HUD when tapped" too.
 		5. Even xkeysnail can't fix this: https://github.com/mooz/xkeysnail#how-do-i-fix-firefox-capturing-alt-before-xkeysnail. I give up.
+		6. There's a GTK setting for this that might work in other apps: https://docs.gtk.org/gtk3/property.Settings.gtk-menu-bar-accel.html
     - Decision: disable alt key in Firefox's about:config, as described here: https://support.mozilla.org/en-US/questions/1278533
 - Issue: two-finger scrolling isn't smooth in Firefox, even with "smooth scrolling" turned on in Firefox's settings. This is most apparent when scrolling slowly.
 	- Possible solutions:
@@ -93,6 +94,9 @@
 - Issue: Cursor changes to move-nsew when scrolling in GTK apps. It shouldn't change.
 - Issue: Scrolling with the cursor over a select box / combo box changes the value.
 	- This likely can only be fixed in GTK
+	- It's possible that setting `gtk-touchscreen-mode = TRUE` would fix this, though it might have bad side effects like suppressing tooltips. I haven't figured out where to set this (or perhaps I just haven't figured out how to get GTK to pick up the new value). `/etc/gtk-3.0/settings.ini` is where I tried to set it. Maybe the value has to be `true` (`TRUE` in the docs might refer to a C macro or something)
+- Issue: The laptop battery's name in the "battery" system tray menu is "NVT Framewo"
+	- Fix: go to the "Power Management" pane in System Settings. On the Batteries tab, you can change the battery name. I changed it to "Framework Laptop". (Note: if you have battery-powered peripherals like a mouse, their battery levels will also show up here)
 
 ## Problems of my own making
 These issues aren't caused by Mint or the software it ships with, but by my customizations to it.
