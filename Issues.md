@@ -90,3 +90,14 @@
 - Issue: System Settings shows up in Docky as the Desklets icon. The title displayed in Docky is also "Desklets." Why?
 	- Fix: Added System Settings to the dock (by dragging the desktop launcher).
 	- I wonder what would happen if I deleted Desklets.desktop from /usr/share/applications.
+- Issue: Cursor changes to move-nsew when scrolling in GTK apps. It shouldn't change.
+- Issue: Scrolling with the cursor over a select box / combo box changes the value.
+	- This likely can only be fixed in GTK
+
+## Problems of my own making
+These issues aren't caused by Mint or the software it ships with, but by my customizations to it.
+
+- Issue: Cursor changes to move-nsew when moving a window. It should be the grab-hand (as it is in some of the built-in cursor themes).
+- Issue: super+w closes the entire window in Firefox; it should close just the current tab.
+- Issue: 16x16 icon for Settings is illegibly tiny
+- The icon for `applications-other` is inconsistent with similar "applications" icons
