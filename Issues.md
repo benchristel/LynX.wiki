@@ -84,6 +84,7 @@
 - Issue: When you open a new window in most apps, the new window is often placed exactly on top of the existing window, making it hard to access the old window.
 	- Possible solutions:
 		1. There is a "window placement" option in `ccsm`, which can be set to Cascade. That's probably what I want.
+		2. No, the fix is to change "Location of Newly Opened Windows" to "Automatic" in System Settings > Windows > Behavior
 - Issue: super-minus and super-plus don't zoom in Firefox
 	- Fix: map them to ctrl-minus and ctrl-plus
 - ~~Issue: Software Manager shows up in Docky as the generic "Application" icon, not the App Store icon. Why?~~
@@ -97,6 +98,10 @@
 	- It's possible that setting `gtk-touchscreen-mode = TRUE` would fix this, though it might have bad side effects like suppressing tooltips. I haven't figured out where to set this (or perhaps I just haven't figured out how to get GTK to pick up the new value). `/etc/gtk-3.0/settings.ini` is where I tried to set it. Maybe the value has to be `true` (`TRUE` in the docs might refer to a C macro or something)
 - Issue: The laptop battery's name in the "battery" system tray menu is "NVT Framewo"
 	- Fix: go to the "Power Management" pane in System Settings. On the Batteries tab, you can change the battery name. I changed it to "Framework Laptop". (Note: if you have battery-powered peripherals like a mouse, their battery levels will also show up here)
+- Issue: Super+Backspace should move files to the trash in Nemo
+	- Fix: bind Super+Backspace to Delete in xkeysnail
+- Issue: Pressing `alt` in vscode focuses the menu, interrupting text navigation
+	- Fix: there's a vscode config fix for this
 
 ## Problems of my own making
 These issues aren't caused by Mint or the software it ships with, but by my customizations to it.
