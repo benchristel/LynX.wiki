@@ -113,4 +113,4 @@ These issues aren't caused by Mint or the software it ships with, but by my cust
 - Issue: `xkeysnail` doesn't work right with multiple users logged in
 	- Only one xkeysnail process can run at a time. `xkeysnail` maps keys based on its owner's active window. So if the owner of the `xkeysnail` process has a terminal window active, _all_ users will get terminal-specific keymappings.
 	- Possible solutions:
-		- Try autokey instead of xkeysnail
+		- Try autokey instead of xkeysnail. Installable with `apt install autokey-gtk`
