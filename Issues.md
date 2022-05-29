@@ -24,10 +24,8 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 			- Update: I tried an Apple USB-C cable. It was also hard to unplug. I think the port is just tight.
 		3. Try plugging the straight-connector end of the power cable into the laptop.
 		4. Pay someone to 3D-print me a magsafe connector! https://community.frame.work/t/full-power-magnetic-charging-card/10113
-- Issue: headphone audio output beeps when the audio chip turns on or off
-	- Fix: `echo 0 | sudo tee /sys/module/snd_hda_intel/parameters/power_save` may fix this as suggested here: https://community.frame.work/t/headphone-jack-intermittent-noise/5246/90?page=5
-	- The above seems to work for me.
-	- "If it works, you can set `snd_hda_intel.power_save=0` as a kernel param to make it permanent"
+- Issue: headphone audio output beeps when sound starts or stops playing
+	- Fix: you can fix this temporarily (until reboot) with `echo 0 | sudo tee /sys/module/snd_hda_intel/parameters/power_save`  as described here: https://community.frame.work/t/headphone-jack-intermittent-noise/5246/90?page=5. If that works, you can apply this permanent fix: `sudo vi etc/modprobe.d/audio_powersave.conf` and add the line `options snd_hda_intel power_save=0`. Described here: https://wiki.archlinux.org/title/Power_management#Kernel_parameters
 
 ## Linux Mint, Cinnamon, Linux Kernel
 
