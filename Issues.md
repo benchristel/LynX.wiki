@@ -140,6 +140,9 @@ These issues aren't caused by Mint or the software it ships with, but by my cust
 - Issue: 16x16 icon for Settings is illegibly tiny
 - The icon for `applications-other` is inconsistent with similar "applications" icons
 
+### UI Theme
+- Issue: the highlight on selected text is too dark to leave black text comfortably readable. Some text (e.g. in Firefox) inverts to white when highlighted, but this renders e.g. syntax-highlighted code colorless. I'd rather leave the text its original color and just tone down the highlight.
+
 ### Custom Keybindings
 
 - Issue: super+w closes the entire window in Firefox; it should close just the current tab.
