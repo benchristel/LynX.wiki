@@ -102,6 +102,10 @@
 	- Fix: bind Super+Backspace to Delete in xkeysnail
 - Issue: Pressing `alt` in vscode focuses the menu, interrupting text navigation
 	- Fix: there's a vscode config fix for this
+- Issue: headphone audio output beeps when the audio chip turns on or off
+	- Fix: `echo 0 | sudo tee /sys/module/snd_hda_intel/parameters/power_save` may fix this as suggested here: https://community.frame.work/t/headphone-jack-intermittent-noise/5246/90?page=5
+	- The above seems to work for me.
+	- "If it works, you can set `snd_hda_intel.power_save=0` as a kernel param to make it permanent"
 
 ## Problems of my own making
 These issues aren't caused by Mint or the software it ships with, but by my customizations to it.
