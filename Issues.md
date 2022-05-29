@@ -106,6 +106,8 @@
 	- Fix: `echo 0 | sudo tee /sys/module/snd_hda_intel/parameters/power_save` may fix this as suggested here: https://community.frame.work/t/headphone-jack-intermittent-noise/5246/90?page=5
 	- The above seems to work for me.
 	- "If it works, you can set `snd_hda_intel.power_save=0` as a kernel param to make it permanent"
+- ~~Issue: Firefox doesn't fully paint a newly-opened window. The new window appears to have a screenshot of the desktop as its background.~~
+	- Fix: in FIrefox settings, uncheck "Use recommended performance settings". Then uncheck the "Use hardware acceleration when available" box that appears.
 
 ## Problems of my own making
 These issues aren't caused by Mint or the software it ships with, but by my customizations to it.
