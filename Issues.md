@@ -1,8 +1,34 @@
+This page documents the pain points I've run into using Linux Mint on a Framework laptop. These are all fairly minor issues—most features work perfectly out of the box. If you are setting up Linux Mint on a Framework, you might find this page a useful resource for fine-tuning your machine.
+
+The issues are categorized roughly by cause—hardware, OS, or application. Where issues are caused by the intersection of two technologies, I categorized them according to the fix I applied: if I fixed the problem with software, it's categorized as a software problem. I chose to categorize the issues this way so that this page might still be of some use if, e.g. you're installing Linux Mint on a different brand of computer, or using a different distro with a Framework, or running different applications.
+
+## Framework Laptop Hardware, Firmware, BIOS
 - Issue: trackpad right click is awkward
 	- Fix: switch to two-finger right click in touchpad settings
 		- Issue: holding two fingers on the trackpad and clicking with your thumb isn't recognized as a right click
 			- Fix: Kludge a physical trackpad button
 				- Issue: paper sucks; need wood/plastic and proper double-sided adhesives
+- Issue: power supply light is always on when the laptop is plugged in, which is annoying when I'm trying to sleep
+	- Possible solutions:
+		1. Put a sticker over the light
+		2. Is there a way to control the light with software?
+		3. Open the laptop case and physically disable the LED
+		4. Unplug the laptop at night
+		5. In BIOS 3.06 there is an option to change the LED brightness: https://knowledgebase.frame.work/en_us/framework-laptop-bios-releases-S1dMQt6F
+- Issue: power cable is hard to unplug
+	- Possible solutions:
+		1. Just wait; it will probably loosen up over time
+		2. Buy an Apple USB-C power adapter, or another third-party adapter?
+			- Not sure this would help. USB-C cables are probably pretty standardized.
+			- Update: I tried an Apple USB-C cable. It was also hard to unplug. I think the port is just tight.
+		3. Try plugging the straight-connector end of the power cable into the laptop.
+- Issue: headphone audio output beeps when the audio chip turns on or off
+	- Fix: `echo 0 | sudo tee /sys/module/snd_hda_intel/parameters/power_save` may fix this as suggested here: https://community.frame.work/t/headphone-jack-intermittent-noise/5246/90?page=5
+	- The above seems to work for me.
+	- "If it works, you can set `snd_hda_intel.power_save=0` as a kernel param to make it permanent"
+
+## Linux Mint, Cinnamon, Linux Kernel
+
 - ~~Issue: tap-to-click detects my palm when I'm typing~~
 	- Fix: disable tap-to-click - DONE
 - ~~Issue: keyboard repeat is too slow~~
@@ -30,20 +56,6 @@
 		2. Use xkeysnail or similar to remap the key combos. This has the downside that super and alt are physically swapped compared to Mac keyboards, so a solution that works with my muscle memory on the laptop keyboard will not work if I plug in an external Mac keyboard.
 			- Fix: buy an external Windows keyboard instead of using my current Mac keyboard.
 	- Decision: keep the Windows key mapped to Super. If I swap Windows and Alt it's too confusing because the labels on the keys don't match the keysyms. Also, this way, if I really want my Mac muscle memory to work, I can just plug in a Mac keyboard. I am using xkeysnail to map super+arrows to fling and alt+arrows to move by word.
-- Issue: power supply light is always on when the laptop is plugged in, which is annoying when I'm trying to sleep
-	- Possible solutions:
-		1. Put a sticker over the light
-		2. Is there a way to control the light with software?
-		3. Open the laptop case and physically disable the LED
-		4. Unplug the laptop at night
-		5. In BIOS 3.06 there is an option to change the LED brightness: https://knowledgebase.frame.work/en_us/framework-laptop-bios-releases-S1dMQt6F
-- Issue: power cable is hard to unplug
-	- Possible solutions:
-		1. Just wait; it will probably loosen up over time
-		2. Buy an Apple USB-C power adapter, or another third-party adapter?
-			- Not sure this would help. USB-C cables are probably pretty standardized.
-			- Update: I tried an Apple USB-C cable. It was also hard to unplug. I think the port is just tight.
-		3. Try plugging the straight-connector end of the power cable into the laptop.
 - ~~Issue: can't bind super+space to open the Cinnamon menu~~
 	- Possible solutions:
 		1. Use a different keybinding?
@@ -58,6 +70,26 @@
         "value": "<Super>space::"
       },
       ```
+- ~~Issue: no Times New Roman or Verdana fonts~~
+	- Possible solutions:
+		1. install `fonts-arkpandora`
+		2. install `ttf-mscorefonts-installer`
+	- Decision: I used `ttf-mscorefonts-installer`, which has the actual fonts.
+- ~~Issue: Clock uses 24h time format by default.~~
+	- Fix: set to 12h format - DONE
+- Issue: When you open a new window in most apps, the new window is often placed exactly on top of the existing window, making it hard to access the old window.
+	- Possible solutions:
+		1. There is a "window placement" option in `ccsm`, which can be set to Cascade. That's probably what I want.
+		2. No, the fix is to change "Location of Newly Opened Windows" to "Automatic" in System Settings > Windows > Behavior
+- Issue: Cursor changes to move-nsew when scrolling in GTK apps. It shouldn't change.
+- Issue: Scrolling with the cursor over a select box / combo box changes the value.
+	- This likely can only be fixed in GTK
+	- It's possible that setting `gtk-touchscreen-mode = TRUE` would fix this, though it might have bad side effects like suppressing tooltips. I haven't figured out where to set this (or perhaps I just haven't figured out how to get GTK to pick up the new value). `/etc/gtk-3.0/settings.ini` is where I tried to set it. Maybe the value has to be `true` (`TRUE` in the docs might refer to a C macro or something)
+
+## Applications
+
+### Firefox
+
 - ~~Issue: pressing `alt` opens the window menu in Firefox, and this interferes with keyboard navigation of text (alt+left and alt+right)~~
 	- Possible solutions:
 		1. Don't use Firefox (other apps will have the same problem, though)
@@ -74,48 +106,43 @@
 		- Don't use Firefox
 - ~~Issue: Firefox uses 200% CPU to play a YouTube video, e.g. https://www.youtube.com/watch?v=pxE9jTx9BK4. I hear this depends on the codec. There's some kind of sandbox for the video decoding process that can be removed with an environment variable?~~
 	- Fix: upgrading the kernel (`sudo apt install linux-oem-20.04d`) fixed this.
-- ~~Issue: Clock uses 24h time format by default.~~
-	- Fix: set to 12h format - DONE
-- ~~Issue: no Times New Roman or Verdana fonts~~
-	- Possible solutions:
-		1. install `fonts-arkpandora`
-		2. install `ttf-mscorefonts-installer`
-	- Decision: I used `ttf-mscorefonts-installer`, which has the actual fonts.
-- Issue: When you open a new window in most apps, the new window is often placed exactly on top of the existing window, making it hard to access the old window.
-	- Possible solutions:
-		1. There is a "window placement" option in `ccsm`, which can be set to Cascade. That's probably what I want.
-		2. No, the fix is to change "Location of Newly Opened Windows" to "Automatic" in System Settings > Windows > Behavior
 - Issue: super-minus and super-plus don't zoom in Firefox
 	- Fix: map them to ctrl-minus and ctrl-plus
-- ~~Issue: Software Manager shows up in Docky as the generic "Application" icon, not the App Store icon. Why?~~
-	- Fix: I found the icon name in the desktop launcher for Software Manager, and added that as an alias of the app store icon.
+- ~~Issue: Firefox doesn't fully paint a newly-opened window. The new window appears to have a screenshot of the desktop as its background.~~
+	- Fix: in FIrefox settings, uncheck "Use recommended performance settings". Then uncheck the "Use hardware acceleration when available" box that appears.
+- Issue: The laptop battery's name in the "battery" system tray menu is "NVT Framewo"
+	- Fix: go to the "Power Management" pane in System Settings. On the Batteries tab, you can change the battery name. I changed it to "Framework Laptop". (Note: if you have battery-powered peripherals like a mouse, their battery levels will also show up here)
+
+### Docky
+
 - Issue: System Settings shows up in Docky as the Desklets icon. The title displayed in Docky is also "Desklets." Why?
 	- Fix: Added System Settings to the dock (by dragging the desktop launcher).
 	- I wonder what would happen if I deleted Desklets.desktop from /usr/share/applications.
-- Issue: Cursor changes to move-nsew when scrolling in GTK apps. It shouldn't change.
-- Issue: Scrolling with the cursor over a select box / combo box changes the value.
-	- This likely can only be fixed in GTK
-	- It's possible that setting `gtk-touchscreen-mode = TRUE` would fix this, though it might have bad side effects like suppressing tooltips. I haven't figured out where to set this (or perhaps I just haven't figured out how to get GTK to pick up the new value). `/etc/gtk-3.0/settings.ini` is where I tried to set it. Maybe the value has to be `true` (`TRUE` in the docs might refer to a C macro or something)
-- Issue: The laptop battery's name in the "battery" system tray menu is "NVT Framewo"
-	- Fix: go to the "Power Management" pane in System Settings. On the Batteries tab, you can change the battery name. I changed it to "Framework Laptop". (Note: if you have battery-powered peripherals like a mouse, their battery levels will also show up here)
-- Issue: Super+Backspace should move files to the trash in Nemo
-	- Fix: bind Super+Backspace to Delete in xkeysnail
+
+### Visual Studio Code
+
 - Issue: Pressing `alt` in vscode focuses the menu, interrupting text navigation
 	- Fix: there's a vscode config fix for this
-- Issue: headphone audio output beeps when the audio chip turns on or off
-	- Fix: `echo 0 | sudo tee /sys/module/snd_hda_intel/parameters/power_save` may fix this as suggested here: https://community.frame.work/t/headphone-jack-intermittent-noise/5246/90?page=5
-	- The above seems to work for me.
-	- "If it works, you can set `snd_hda_intel.power_save=0` as a kernel param to make it permanent"
-- ~~Issue: Firefox doesn't fully paint a newly-opened window. The new window appears to have a screenshot of the desktop as its background.~~
-	- Fix: in FIrefox settings, uncheck "Use recommended performance settings". Then uncheck the "Use hardware acceleration when available" box that appears.
+
+### Nemo (A.K.A. "Files")
+
+- Issue: Super+Backspace should move files to the trash in Nemo
+	- Fix: bind Super+Backspace to Delete in xkeysnail
 
 ## Problems of my own making
-These issues aren't caused by Mint or the software it ships with, but by my customizations to it.
+These issues aren't caused by Mint or the software it ships with, but by my customizations to it. If you'd like to have these problems too, check out the GitHub repo attached to this wiki.
 
+### Icon Theme
+
+- ~~Issue: Software Manager shows up in Docky as the generic "Application" icon, not the App Store icon. Why?~~
+	- Fix: I found the icon name in the desktop launcher for Software Manager, and added that as an alias of the app store icon.
 - Issue: Cursor changes to move-nsew when moving a window. It should be the grab-hand (as it is in some of the built-in cursor themes).
-- Issue: super+w closes the entire window in Firefox; it should close just the current tab.
 - Issue: 16x16 icon for Settings is illegibly tiny
 - The icon for `applications-other` is inconsistent with similar "applications" icons
+
+### Custom Keybindings
+
+- Issue: super+w closes the entire window in Firefox; it should close just the current tab.
 - Issue: `xkeysnail` doesn't work right with multiple users logged in
 	- Only one xkeysnail process can run at a time. `xkeysnail` maps keys based on its owner's active window. So if the owner of the `xkeysnail` process has a terminal window active, _all_ users will get terminal-specific keymappings.
 	- Possible solutions:
