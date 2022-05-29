@@ -8,7 +8,8 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 		- Issue: holding two fingers on the trackpad and clicking with your thumb isn't recognized as a right click
 			- Fix: Kludge a physical trackpad button
 				- Issue: paper sucks; need wood/plastic and proper double-sided adhesives
-- Issue: power supply light is always on when the laptop is plugged in, which is annoying when I'm trying to sleep
+- ~~Issue: power supply light is always on when the laptop is plugged in, which is annoying when I'm trying to sleep~~
+	- Fix: change LED brightness in the BIOS menu. To enter the BIOS menu, follow these instructions: https://knowledgebase.frame.work/how-do-i-enter-the-bios-on-the-framework-laptop-HydmWf5Ad
 	- Possible solutions:
 		1. Put a sticker over the light
 		2. Is there a way to control the light with software?
@@ -22,6 +23,7 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 			- Not sure this would help. USB-C cables are probably pretty standardized.
 			- Update: I tried an Apple USB-C cable. It was also hard to unplug. I think the port is just tight.
 		3. Try plugging the straight-connector end of the power cable into the laptop.
+		4. Pay someone to 3D-print me a magsafe connector! https://community.frame.work/t/full-power-magnetic-charging-card/10113
 - Issue: headphone audio output beeps when the audio chip turns on or off
 	- Fix: `echo 0 | sudo tee /sys/module/snd_hda_intel/parameters/power_save` may fix this as suggested here: https://community.frame.work/t/headphone-jack-intermittent-noise/5246/90?page=5
 	- The above seems to work for me.
@@ -44,7 +46,7 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 			- Issue: the display is letterboxed
 			- Issue: pixels aren't as sharp
 	- Decision: change resolution to 1400x900. Once Cinnamon implements proper fractional scaling, use that.
-- ~~Issue: Graphics stuttering~~
+- ~~Issue: Graphics stuttering: sometimes the video output takes hundreds of milliseconds to update, making it look like keyboard input is delayed. Rapidly opening/closing the Cinnamon menu results in part of the menu appearing before the rest, maybe 10% of the time.~~
 	- Similar to this issue. I also have an Intel Iris graphics card: https://forums.linuxmint.com/viewtopic.php?f=59&t=361238
 		- Possible solutions:
 			1. As suggested in the forum post linked above, I could upgrade to the 5.14 kernel (I have 5.13 currently) by running `sudo apt install linux-oem-20.04d`. SMG suggested running `journalctl -b | grep FIFO` before upgrading. Not sure why, but here is the output:
@@ -77,13 +79,15 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 	- Decision: I used `ttf-mscorefonts-installer`, which has the actual fonts.
 - ~~Issue: Clock uses 24h time format by default.~~
 	- Fix: set to 12h format - DONE
-- Issue: When you open a new window in most apps, the new window is often placed exactly on top of the existing window, making it hard to access the old window.
+- ~~Issue: When you open a new window in most apps, the new window is often placed exactly on top of the existing window, making it hard to access the old window.~~
+	- Fix: change "Location of Newly Opened Windows" to "Automatic" in System Settings > Windows > Behavior.
 	- Possible solutions:
 		1. There is a "window placement" option in `ccsm`, which can be set to Cascade. That's probably what I want.
 		2. No, the fix is to change "Location of Newly Opened Windows" to "Automatic" in System Settings > Windows > Behavior
 - Issue: Cursor changes to move-nsew when scrolling in GTK apps. It shouldn't change.
 - Issue: Scrolling with the cursor over a select box / combo box changes the value.
 	- This likely can only be fixed in GTK
+		- This repo is a fork of GTK that patches a few things: https://github.com/lah7/gtk3-classic. I might be able to fork it and add this change as a patch.
 	- It's possible that setting `gtk-touchscreen-mode = TRUE` would fix this, though it might have bad side effects like suppressing tooltips. I haven't figured out where to set this (or perhaps I just haven't figured out how to get GTK to pick up the new value). `/etc/gtk-3.0/settings.ini` is where I tried to set it. Maybe the value has to be `true` (`TRUE` in the docs might refer to a C macro or something)
 
 ## Applications
@@ -121,8 +125,12 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 
 ### Visual Studio Code
 
-- Issue: Pressing `alt` in vscode focuses the menu, interrupting text navigation
-	- Fix: there's a vscode config fix for this
+- Issue: Pressing `alt` in vscode focuses the menu, interrupting text navigation (I use alt-arrows to move by word).
+	- Fix: there's a vscode config fix for this. Add to your settings.json:
+	  ```
+	  "window.titleBarStyle": "custom",
+	  "window.customMenuBarAltFocus": false
+	  ```
 
 ### Nemo (A.K.A. "Files")
 
@@ -143,7 +151,7 @@ These issues aren't caused by Mint or the software it ships with, but by my cust
 ### UI Theme
 - Issue: the highlight on selected text is too dark to leave black text comfortably readable. Some text (e.g. in Firefox) inverts to white when highlighted, but this renders e.g. syntax-highlighted code colorless. I'd rather leave the text its original color and just tone down the highlight.
 
-### Custom Keybindings
+### Custom Keybindings (xkeysnail)
 
 - Issue: super+w closes the entire window in Firefox; it should close just the current tab.
 - Issue: `xkeysnail` doesn't work right with multiple users logged in
