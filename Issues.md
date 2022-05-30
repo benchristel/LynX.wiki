@@ -24,7 +24,7 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 			- Update: I tried an Apple USB-C cable. It was also hard to unplug. I think the port is just tight.
 		3. Try plugging the straight-connector end of the power cable into the laptop.
 		4. Pay someone to 3D-print me a magsafe connector! https://community.frame.work/t/full-power-magnetic-charging-card/10113
-- Issue: headphone audio output beeps when sound starts or stops playing
+- ~~Issue: headphone audio output beeps when sound starts or stops playing~~
 	- Fix: you can fix this temporarily (until reboot) with `echo 0 | sudo tee /sys/module/snd_hda_intel/parameters/power_save`  as described here: https://community.frame.work/t/headphone-jack-intermittent-noise/5246/90?page=5. If that works, you can apply this permanent fix: `sudo vi etc/modprobe.d/audio_powersave.conf` and add the line `options snd_hda_intel power_save=0`. Described here: https://wiki.archlinux.org/title/Power_management#Kernel_parameters
 
 ## Linux Mint, Cinnamon, Linux Kernel
@@ -112,7 +112,7 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 	- Fix: map them to ctrl-minus and ctrl-plus
 - ~~Issue: Firefox doesn't fully paint a newly-opened window. The new window appears to have a screenshot of the desktop as its background.~~
 	- Fix: in FIrefox settings, uncheck "Use recommended performance settings". Then uncheck the "Use hardware acceleration when available" box that appears.
-- Issue: The laptop battery's name in the "battery" system tray menu is "NVT Framewo"
+- ~~Issue: The laptop battery's name in the "battery" system tray menu is "NVT Framewo"~~
 	- Fix: go to the "Power Management" pane in System Settings. On the Batteries tab, you can change the battery name. I changed it to "Framework Laptop". (Note: if you have battery-powered peripherals like a mouse, their battery levels will also show up here)
 
 ### Docky
@@ -123,7 +123,7 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 
 ### Visual Studio Code
 
-- Issue: Pressing `alt` in vscode focuses the menu, interrupting text navigation (I use alt-arrows to move by word).
+- ~~Issue: Pressing `alt` in vscode focuses the menu, interrupting text navigation (I use alt-arrows to move by word).~~
 	- Fix: there's a vscode config fix for this. Add to your settings.json:
 	  ```
 	  "window.titleBarStyle": "custom",
