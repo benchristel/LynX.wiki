@@ -135,6 +135,11 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 - Issue: Super+Backspace should move files to the trash in Nemo
 	- Fix: bind Super+Backspace to Delete in xkeysnail
 
+### GDebi (package installer)
+
+- Issue: The package installer window displays "same version is already installed" after I install a package, which is confusing. It could be something like "this software is installed"
+	- Fix: Fork GDebi and see if they'll accept a patch.
+
 ## Problems of my own making
 These issues aren't caused by Mint or the software it ships with, but by my customizations to it. If you'd like to have these problems too, check out the GitHub repo attached to this wiki.
 
