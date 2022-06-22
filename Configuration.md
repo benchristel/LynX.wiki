@@ -16,3 +16,7 @@ Application config files usually go in `~/.config`. Examples:
 ## gconf
 
 `gconf` seems to be the deprecated predecessor to `dconf`. The GUI editor is called "Configuration Editor".
+
+## X11
+
+Some X applications, notably [[XScreenSaver]], have config in `/usr/share/X11/app-defaults`.

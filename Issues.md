@@ -114,6 +114,7 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 	- Fix: in FIrefox settings, uncheck "Use recommended performance settings". Then uncheck the "Use hardware acceleration when available" box that appears.
 - ~~Issue: The laptop battery's name in the "battery" system tray menu is "NVT Framewo"~~
 	- Fix: go to the "Power Management" pane in System Settings. On the Batteries tab, you can change the battery name. I changed it to "Framework Laptop". (Note: if you have battery-powered peripherals like a mouse, their battery levels will also show up here)
+- Issue: super+alt+arrows doesn't switch tabs
 
 ### Docky
 
@@ -139,6 +140,10 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 
 - Issue: The package installer window displays "same version is already installed" after I install a package, which is confusing. It could be something like "this software is installed"
 	- Fix: Fork GDebi and see if they'll accept a patch.
+
+### XScreenSaver
+
+- Issue: [[XScreenSaver]] is not installed
 
 ## Problems of my own making
 These issues aren't caused by Mint or the software it ships with, but by my customizations to it. If you'd like to have these problems too, check out the GitHub repo attached to this wiki.
