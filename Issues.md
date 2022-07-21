@@ -108,10 +108,10 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 		- Don't use Firefox
 - ~~Issue: Firefox uses 200% CPU to play a YouTube video, e.g. https://www.youtube.com/watch?v=pxE9jTx9BK4. I hear this depends on the codec. There's some kind of sandbox for the video decoding process that can be removed with an environment variable?~~
 	- Fix: upgrading the kernel (`sudo apt install linux-oem-20.04d`) fixed this.
-- Issue: super-minus and super-plus don't zoom in Firefox
+- ~~Issue: super-minus and super-plus don't zoom in Firefox~~
 	- Fix: map them to ctrl-minus and ctrl-plus
 - ~~Issue: Firefox doesn't fully paint a newly-opened window. The new window appears to have a screenshot of the desktop as its background.~~
-	- Fix: in FIrefox settings, uncheck "Use recommended performance settings". Then uncheck the "Use hardware acceleration when available" box that appears.
+	- Fix: in Firefox settings, uncheck "Use recommended performance settings". Then uncheck the "Use hardware acceleration when available" box that appears.
 - ~~Issue: The laptop battery's name in the "battery" system tray menu is "NVT Framewo"~~
 	- Fix: go to the "Power Management" pane in System Settings. On the Batteries tab, you can change the battery name. I changed it to "Framework Laptop". (Note: if you have battery-powered peripherals like a mouse, their battery levels will also show up here)
 - Issue: super+alt+arrows doesn't switch tabs
