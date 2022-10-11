@@ -156,6 +156,11 @@ These issues aren't caused by Mint or the software it ships with, but by my cust
 - Issue: 16x16 icon for Settings is illegibly tiny
 - The icon for `applications-other` is inconsistent with similar "applications" icons
 - the pointer-hand cursor rendered in Chrome is wrong when I use the macOS cursor theme (but is correct when I use Adwaita). What cursor names am I missing?
+- icons shown in "places" sidebar in nemo are inconsistent. Update all the symbolic icons to the Mac style.
+
+### GTK styles
+
+- treeview in "places" sidebar in nemo has vertical lines
 
 ### Custom Keybindings (xkeysnail)
 
