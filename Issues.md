@@ -16,7 +16,7 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 		3. Open the laptop case and physically disable the LED
 		4. Unplug the laptop at night
 		5. In BIOS 3.06 there is an option to change the LED brightness: https://knowledgebase.frame.work/en_us/framework-laptop-bios-releases-S1dMQt6F
-- Issue: power cable is hard to unplug
+- ~~Issue: power cable is hard to unplug~~
 	- Possible solutions:
 		1. Just wait; it will probably loosen up over time
 		2. Buy an Apple USB-C power adapter, or another third-party adapter?
@@ -24,8 +24,10 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 			- Update: I tried an Apple USB-C cable. It was also hard to unplug. I think the port is just tight.
 		3. Try plugging the straight-connector end of the power cable into the laptop.
 		4. Pay someone to 3D-print me a magsafe connector! https://community.frame.work/t/full-power-magnetic-charging-card/10113
+	- Fix: Time.
 - ~~Issue: headphone audio output beeps when sound starts or stops playing~~
 	- Fix: you can fix this temporarily (until reboot) with `echo 0 | sudo tee /sys/module/snd_hda_intel/parameters/power_save`  as described here: https://community.frame.work/t/headphone-jack-intermittent-noise/5246/90?page=5. If that works, you can apply this permanent fix: `sudo vi etc/modprobe.d/audio_powersave.conf` and add the line `options snd_hda_intel power_save=0`. Described here: https://wiki.archlinux.org/title/Power_management#Kernel_parameters
+	- The permanent fix worked. 
 
 ## Linux Mint, Cinnamon, Linux Kernel
 
