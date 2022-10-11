@@ -157,6 +157,8 @@ These issues aren't caused by Mint or the software it ships with, but by my cust
 - The icon for `applications-other` is inconsistent with similar "applications" icons
 - the pointer-hand cursor rendered in Chrome is wrong when I use the macOS cursor theme (but is correct when I use Adwaita). What cursor names am I missing?
 - icons shown in "places" sidebar in nemo are inconsistent. Update all the symbolic icons to the Mac style.
+- printer and software update panel icons sometimes flash the old version for a second (while searching for printers/updates?)
+- panel icon for external drive is not consistent with the theme
 
 ### GTK styles
 
