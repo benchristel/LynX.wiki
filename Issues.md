@@ -58,6 +58,7 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 		2. Use xkeysnail or similar to remap the key combos. This has the downside that super and alt are physically swapped compared to Mac keyboards, so a solution that works with my muscle memory on the laptop keyboard will not work if I plug in an external Mac keyboard.
 			- Fix: buy an external Windows keyboard instead of using my current Mac keyboard.
 	- Decision: keep the Windows key mapped to Super. If I swap Windows and Alt it's too confusing because the labels on the keys don't match the keysyms. Also, this way, if I really want my Mac muscle memory to work, I can just plug in a Mac keyboard. I am using xkeysnail to map super+arrows to fling and alt+arrows to move by word.
+		- Update: I added desktop shortcuts to quickly switch between swapped and unswapped Super/Alt keys. Also, xkeysnail is dead; long live Autokey.
 - ~~Issue: can't bind super+space to open the Cinnamon menu~~
 	- Possible solutions:
 		1. Use a different keybinding?
