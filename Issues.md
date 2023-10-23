@@ -108,7 +108,7 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
     - Decision: disable alt key in Firefox's about:config, as described here: https://support.mozilla.org/en-US/questions/1278533
 - Issue: two-finger scrolling isn't smooth in Firefox, even with "smooth scrolling" turned on in Firefox's settings. This is most apparent when scrolling slowly.
 	- Possible solutions:
-		- Don't use Firefox
+		- [Smoothfox about:config settings](https://github.com/yokoffing/Betterfox/blob/main/Smoothfox.js)
 - ~~Issue: Firefox uses 200% CPU to play a YouTube video, e.g. https://www.youtube.com/watch?v=pxE9jTx9BK4. I hear this depends on the codec. There's some kind of sandbox for the video decoding process that can be removed with an environment variable?~~
 	- Fix: upgrading the kernel (`sudo apt install linux-oem-20.04d`) fixed this.
 - ~~Issue: super-minus and super-plus don't zoom in Firefox~~
