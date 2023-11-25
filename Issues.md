@@ -105,7 +105,8 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 				to disable the Alt key in all applications, run `ccsm` (CompizConfig Settings Manager), select Desktop -> Ubuntu Unity Plugin and disable the "Key to show the menu bar while pressed" and possibly "Key to show the HUD when tapped" too.
 		5. Even xkeysnail can't fix this: https://github.com/mooz/xkeysnail#how-do-i-fix-firefox-capturing-alt-before-xkeysnail. I give up.
 		6. There's a GTK setting for this that might work in other apps: https://docs.gtk.org/gtk3/property.Settings.gtk-menu-bar-accel.html
-    - Decision: disable alt key in Firefox's about:config, as described here: https://support.mozilla.org/en-US/questions/1278533
+    - **Decision:** disable alt key in Firefox's about:config, as described here: https://support.mozilla.org/en-US/questions/1278533
+    - **FIX:** In "System Settings" / Keyboard / Shortcuts, add a custom shortcut, bind it to the `true` command, and add Alt L as a hotkey. No more menu popping, even in VS Code!
 - Issue: two-finger scrolling isn't smooth in Firefox, even with "smooth scrolling" turned on in Firefox's settings. This is most apparent when scrolling slowly.
 	- Possible solutions:
 		- [Smoothfox about:config settings](https://github.com/yokoffing/Betterfox/blob/main/Smoothfox.js)
