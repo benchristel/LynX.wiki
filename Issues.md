@@ -6,8 +6,9 @@ The issues are categorized roughly by cause—hardware, OS, or application. Wher
 - Issue: trackpad right click is awkward
 	- Fix: switch to two-finger right click in touchpad settings
 		- Issue: holding two fingers on the trackpad and clicking with your thumb isn't recognized as a right click
-			- Fix: Kludge a physical trackpad button
-				- Issue: paper sucks; need wood/plastic and proper double-sided adhesives
+			- ~~Fix: Kludge a physical trackpad button~~
+				- ~~Issue: paper sucks; need wood/plastic and proper double-sided adhesives~~
+                        - Actual fix: I just got used to clicking with two fingers.
 - ~~Issue: power supply light is always on when the laptop is plugged in, which is annoying when I'm trying to sleep~~
 	- Fix: change LED brightness in the BIOS menu. To enter the BIOS menu, follow these instructions: https://knowledgebase.frame.work/how-do-i-enter-the-bios-on-the-framework-laptop-HydmWf5Ad
 	- Possible solutions:
